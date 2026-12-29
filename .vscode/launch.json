@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch FtpServer (port 7777, tpc)",
+            "request": "launch",
+            "mainClass": "bgu.spl.net.impl.ftp.FtpServer",
+            "projectName": "server",
+            "args": ["7777", "tpc"],
+            "cwd": "${workspaceFolder}/server",
+            "preLaunchTask": "mvn compile (server)"
+        },
+        {
+            "name": "(gdb) Launch FtpClient",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/client/bin/FtpClient",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/client/data",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "make FtpClient"
+        },
+        {
+            "type": "java",
+            "name": "Launch Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}
